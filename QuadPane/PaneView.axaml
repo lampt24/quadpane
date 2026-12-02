@@ -115,7 +115,8 @@
                     <Grid>
                         <Border x:Name="BreadcrumbBar" CornerRadius="6" MinHeight="30"
                                 Background="{DynamicResource AddressBackgroundBrush}"
-                                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                PointerPressed="BreadcrumbBar_PointerPressed">
                             <DockPanel>
                                 <Button x:Name="BreadcrumbOverflow" DockPanel.Dock="Left" Classes="breadcrumb"
                                         Content="&#xAB;" IsVisible="False" Click="BreadcrumbOverflow_Click"

@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using QuadPane.Shell;
 
 namespace QuadPane;
@@ -1000,6 +1001,15 @@ public partial class PaneView : UserControl
     }
 
     private void EditAddress_Click(object? sender, RoutedEventArgs e) => FocusAddress();
+
+    private void BreadcrumbBar_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(BreadcrumbBar).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed) return;
+        if (e.Source is Visual visual && visual.FindAncestorOfType<Button>(includeSelf: true) is not null) return;
+
+        FocusAddress();
+        e.Handled = true;
+    }
 
     private void AddressBox_LostFocus(object? sender, RoutedEventArgs e)
     {
